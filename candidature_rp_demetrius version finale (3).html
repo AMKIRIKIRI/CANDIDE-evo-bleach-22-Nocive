@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidature RP — Clan de la Destruction • Demetrius</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #070608;
+            --bg-card: #110e13;
+            --bg-elevated: #18141b;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --accent-crimson: #dc2626;
+            --accent-amber: #d97706;
+            --text-primary: #f6f2ee;
+            --text-secondary: #cfc5bf;
+            --text-muted: #8e847f;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(ellipse 80% 50% at 15% -5%, rgba(220, 38, 38, 0.2), transparent 55%),
+                radial-gradient(ellipse 65% 45% at 88% 8%, rgba(217, 119, 6, 0.11), transparent 50%),
+                radial-gradient(ellipse 75% 55% at 50% 105%, rgba(127, 29, 29, 0.18), transparent 55%),
+                linear-gradient(rgba(255, 255, 255, 0.014) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.014) 1px, transparent 1px);
+            background-size: auto, auto, auto, 48px 48px, 48px 48px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Carte principale avec profondeur, grain subtil et liseré lumineux */
+        .editorial-card {
+            position: relative;
+            background: linear-gradient(168deg, rgba(26, 20, 28, 0.96) 0%, rgba(12, 10, 14, 0.99) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow:
+                0 32px 80px rgba(0, 0, 0, 0.8),
+                0 0 0 1px rgba(220, 38, 38, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        }
+
+        .editorial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 32px;
+            right: 32px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(248, 113, 113, 0.75), rgba(251, 191, 36, 0.5), transparent);
+            pointer-events: none;
+        }
+
+        /* Onglets principaux */
+        .nav-tab {
+            position: relative;
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nav-tab:hover {
+            border-color: rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-1px);
+        }
+
+        .nav-tab.is-active {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.32), rgba(127, 29, 29, 0.22));
+            border-color: rgba(248, 113, 113, 0.65);
+            color: #ffffff;
+            box-shadow: 0 8px 24px rgba(220, 38, 38, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+
+        /* Sous-onglets internes */
+        .mode-pill {
+            transition: all 0.18s ease;
+        }
+
+        .mode-pill:hover {
+            border-color: rgba(255, 255, 255, 0.24);
+            color: #ffffff;
+        }
+
+        .mode-pill.is-active {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.3), rgba(153, 27, 27, 0.22));
+            border-color: rgba(248, 113, 113, 0.65);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Tuiles de statistiques / caractéristiques */
+        .stat-tile {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            transition: all 0.22s ease;
+        }
+
+        .stat-tile:hover {
+            border-color: rgba(248, 113, 113, 0.4);
+            background: linear-gradient(180deg, rgba(220, 38, 38, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Barre de défilement discrète */
+        ::-webkit-scrollbar {
+            height: 5px;
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(220, 38, 38, 0.45);
+            border-radius: 9999px;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-enter {
+            animation: fadeSlide 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-red-700 selection:text-white">
+
+    <!-- En-tête collant avec progression et actions rapides -->
+    <header class="sticky top-0 z-30 border-b border-white/10 bg-[#070608]/92 backdrop-blur-xl">
+        <!-- Barre de progression -->
+        <div class="w-full h-[2.5px] bg-white/5 overflow-hidden">
+            <div id="topProgressBar" class="h-full bg-gradient-to-r from-red-700 via-red-500 to-amber-400 transition-all duration-300 shadow-[0_0_12px_rgba(239,68,68,0.8)]" style="width: 20%;"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Identité du dossier -->
+            <div class="flex items-center gap-3.5">
+                <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-red-950 via-[#1d0b0f] to-stone-950 border border-red-500/50 flex items-center justify-center text-red-400 shadow-[0_0_24px_rgba(220,38,38,0.28)]">
+                    <!-- Emblème 3 griffes / incisions -->
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M7 4L5 20M12 3L11 21M17 4L19 20"/>
+                    </svg>
+                    <span class="absolute -bottom-1 -right-1 w-2.5 h-2.5 rounded-full bg-red-500 ring-2 ring-[#070608]"></span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.26em] text-red-400">Dossier RP • Evo Bleach</span>
+                        <span class="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-red-950/60 border border-red-500/30 text-red-200 font-medium">Clan de la Destruction</span>
+                    </div>
+                    <h1 class="font-display text-base sm:text-lg font-extrabold tracking-wide text-[#f6f2ee] mt-0.5">
+                        Clan de la Destruction • <span id="headerCharName" class="text-transparent bg-clip-text bg-gradient-to-r from-red-300 via-red-400 to-amber-300">Demetrius</span>
+                    </h1>
+                </div>
+            </div>
+
+        <!-- Navigation entre les 6 chapitres de la candidature -->
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 pb-3 overflow-x-auto">
+            <div class="grid grid-flow-col auto-cols-max sm:grid-cols-6 gap-2">
+                <button type="button" data-tab="identite" class="nav-tab is-active px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#cfc5bf] border border-white/10 hover:text-white cursor-pointer flex items-center justify-center gap-2">
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/40 text-red-300 border border-red-400/20">01</span>
+                    <span>Identité & Mental</span>
+                </button>
+                <button type="button" data-tab="histoire" class="nav-tab px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#cfc5bf] border border-white/10 hover:text-white cursor-pointer flex items-center justify-center gap-2">
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/40 text-amber-300 border border-amber-400/20">02</span>
+                    <span>Histoire RP</span>
+                </button>
+                <button type="button" data-tab="combat" class="nav-tab px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#cfc5bf] border border-white/10 hover:text-white cursor-pointer flex items-center justify-center gap-2">
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/40 text-red-300 border border-red-400/20">03</span>
+                    <span>Combat & Résurrection</span>
+                </button>
+                <button type="button" data-tab="objectifs" class="nav-tab px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#cfc5bf] border border-white/10 hover:text-white cursor-pointer flex items-center justify-center gap-2">
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/40 text-amber-300 border border-amber-400/20">04</span>
+                    <span>Objectifs</span>
+                </button>
+                <button type="button" data-tab="experience" class="nav-tab px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#cfc5bf] border border-white/10 hover:text-white cursor-pointer flex items-center justify-center gap-2">
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/40 text-red-300 border border-red-400/20">05</span>
+                    <span>Expérience & HRP</span>
+                </button>
+                <button type="button" data-tab="conclusion" class="nav-tab px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#cfc5bf] border border-white/10 hover:text-white cursor-pointer flex items-center justify-center gap-2">
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/40 text-amber-300 border border-amber-400/20">06</span>
+                    <span>Conclusion</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Notification discrète -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-emerald-950/95 border border-emerald-500/45 px-4 py-3 text-xs font-medium text-emerald-200 shadow-2xl backdrop-blur-md">
+        Notification.
+    </div>
+
+    <!-- Conteneur Principal des Pages Interactives -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <div id="pageContainer" class="page-enter"></div>
+
+        <!-- Barre de navigation Précédent / Suivant avec points de repère -->
+        <div class="mt-6 flex items-center justify-between gap-4 rounded-2xl bg-white/[0.02] border border-white/10 px-4 py-3">
+            <button id="prevTabBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-[#cfc5bf] border border-white/10 disabled:opacity-35 disabled:cursor-not-allowed transition cursor-pointer">
+                ← Page précédente
+            </button>
+            <div class="flex items-center gap-3">
+                <div id="pageDots" class="hidden sm:flex items-center gap-1.5"></div>
+                <div id="pageIndicator" class="text-xs text-[#8e847f] font-medium">Page 1 sur 6</div>
+            </div>
+            <button id="nextTabBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-red-800/80 to-red-700/80 hover:from-red-700 hover:to-red-600 text-white border border-red-400/25 disabled:opacity-35 disabled:cursor-not-allowed transition cursor-pointer">
+                Page suivante →
+            </button>
+        </div>
+    </main>
+
+    <script>
+        // --- DONNÉES DE LA CANDIDATURE DE DEMETRIUS ---
+        const state = {
+            charName: 'Demetrius',
+            zanpakuto: 'En cours d’éveil',
+            quote: '« On croit toujours voir venir le coup qui brise — jusqu’à ce que le sang coule déjà. »',
+            appearance:
+                'Silhouette sèche et nerveuse, taillée pour la vitesse et les changements d’appui brutaux, avec une posture souple toujours prête à basculer vers l’avant. Demetrius affiche un calme trompeur, un sourire mince et figé qui ne quitte presque jamais ses lèvres lorsque la tension monte, et un regard perçant qui détaille chaque ouverture, chaque veine et chaque articulation chez son interlocuteur.\n\n' +
+                '• Présence & Détails : Port de tête assuré, traits marqués par les nuits passées entre le terrain et les salles d’opération, et mains toujours prêtes à saisir aussi bien une lame qu’un scalpel.\n' +
+                '• Langage Corporel : Gestes secs, précis, presque chirurgicaux au repos, contrastant brutalement avec l’explosivité désordonnée qu’il déploie dès que le sang commence à couler.',
+            personality:
+                'Dérangé avec un soupçon de folie, Demetrius n’a pourtant rien d’un esprit brouillon : il est d’une intelligence froide, vive et calculatrice. Il observe tout, anticipe les réactions adverses avec une lucidité glaçante, mais aime profondément l’odeur et la vue du sang, au point de devenir dangereusement imprévisible dès qu’un duel s’engage. Cette fascination se prolonge jusque sur la table d’opération : il adore ouvrir, disséquer, soigner par pure curiosité anatomique et torturer ses captifs avec une précision chirurgicale.\n\n' +
+                '• Esprit vif & lucide : Il lit les failles psychologiques, anatomiques et tactiques avant même d’engager le fer, décortiquant les habitudes de sa cible comme un schéma.\n' +
+                '• Fascination pour le sang, la chirurgie & la torture : La première entaille aiguise ses sens ; opérer un allié ouvert ou faire parler un prisonnier relève chez lui d’un même plaisir glacé.\n' +
+                '• Imprévisibilité dangereuse : Capable de passer d’un silence poli à une accélération brutale sans aucun signe avant-coureur, tout en conservant une discipline stricte envers la hiérarchie du Clan de la Destruction.',
+            history:
+                'Avant de connaître un toit ou un clan, ma vie n’était que sable gris et chasse silencieuse. Je ne me suis pas forgé dans un palais, mais dans les marges rudes du Hueco Mundo, là où l’on apprend vite à sentir la faiblesse d’une proie. Moi, contrairement aux autres, je ne chassais pas seulement pour calmer cette faim creuse : je chassais pour la satisfaction du sang chaud, pour ce frisson étrange au moment exact où la chair cède.\n\n' +
+                'C’est au milieu de ces dunes sans fin que j’ai croisé Thiago. Il ne se rappelait de rien, ne savait même pas ce qu’était un Hollow, et avançait un peu perdu à mes côtés. Puis, un jour, une troisième silhouette s’est traînée jusqu’à nous, visiblement vidée de ses forces, un énorme trou dans le ventre. Elle nous a simplement lâché un « Surveillez-moi, s’il vous plaît » avant de s’effondrer pour dormir. J’ai esquissé un sourire bizarre, je lui ai dit de la fermer… et pourtant, à son réveil, nous avons repris la route tous les trois. Une drôle d’amitié venait de naître.\n\n' +
+                'Pendant une semaine entière, nous avons marché ensemble. J’étais le plus étrange de la bande, toujours à guetter la prochaine proie pour le plaisir du sang, mais notre trio tenait bon. Puis nous sommes tombés sur une habitation singulière où plusieurs individus vivaient rassemblés : la Meute de Grimmjow. Après avoir écouté leur histoire et leur idéologie, nous étions tous les trois sûrs d’une chose : nous voulions les rejoindre. Ils nous ont acceptés comme Aspirants et nous ont enfin appris ce que nous étions réellement — des Arrancars.\n\n' +
+                'Désormais membre du Clan de la Destruction, je sais que mon parcours ne fait que commencer. Si nous avions su ce qui allait se passer après les avoir rejoints… Mais une chose est sûre : ma loyauté envers le clan et ma fascination pour l’anatomie, la chirurgie et la torture me poussent déjà vers ma prochaine étape — l’Ordre Médical.',
+            combatStyle:
+                'Demetrius mêle lecture tactique aiguë, coups vicieux et imprévisibilité absolue au corps-à-corps, sans jamais s’enfermer dans un schéma prévisible.\n\n' +
+                '• Rupture & Surprise : Alterner feintes glacées, changements d’appui brusques et frappes sèches sur les articulations ou la garde pour faire exploser le rythme adverse.\n' +
+                '• Goût du Sang & Pression : Exploiter chaque entaille et chaque recul pour accélérer l’étau, en jouant sur l’instabilité émotionnelle de la cible et sa connaissance précise de l’anatomie.\n' +
+                '• Dérangement Calculé & Maîtrise : Laisser l’instinct, un soupçon de folie et l’imprévisible surprendre l’ennemi tout en gardant un contrôle mental suffisant pour ne pas gaspiller son Reiatsu à vide.\n' +
+                '• Résurrection — Potentiel Destructeur : Sa libération vise à décupler la violence d’impact et l’allonge brute de ses assauts, rendant ses angles d’attaque encore plus erratiques et dévastateurs.',
+            goalShort:
+                'Intégrer officiellement l’Ordre Médical tout en assumant pleinement mon appartenance au Clan de la Destruction. Prouver mon utilité dès mes premières gardes en prenant en charge les blessés sur le terrain comme au bloc opératoire, mais aussi en mettant ma passion pour l’opération chirurgicale et la torture au service des interrogatoires et de l’extraction d’informations sur les captifs du serveur.',
+            goalMid:
+                'M’imposer comme l’un des praticiens et interrogateurs les plus redoutés et efficaces de l’Ordre Médical. Affiner mes connaissances anatomiques sur les différentes races (Shinigami et Arrancar), perfectionner la synergie entre ma chirurgie de terrain et l’éveil complet de ma Résurrection, et devenir une pièce maîtresse aussi bien pour maintenir nos troupes en vie que pour briser psychologiquement et physiquement nos prisonniers.',
+            goalLong:
+                'Devenir l’Espada de l’Ordre Médical. Imposer mon autorité au sein de l’institution tout en conservant l’esprit et la puissance du Clan de la Destruction, diriger les opérations médicales et les interrogatoires d’envergure, et faire de mon nom une référence absolue sur le serveur — non pas par son apparence, mais par l’écho de ses actes qui glace le sang face à de telles horreurs. En fin stratège, il utilise la peur et la terreur comme de véritables outils pour briser les volontés et garder une longueur d’avance.',
+            hrpPseudo: '22 Nocive',
+            hrpDispo: '7j/7 (semaine & week-end)',
+            experience:
+                'Près de 5 000 heures sur Garry’s Mod et 4 000 heures sur FiveM à différents rôles (joueur, staff, gestion et encadrement de scènes), complétées par une pratique suivie du RP sur l’univers Evo Bleach. Cette expérience m’a appris à garder une conduite irréprochable, à faire vivre des scènes construites et à respecter le cadre RP ainsi que le travail de la modération.',
+            motivations:
+                'J’ai de très bonnes motivations pour faire évoluer Demetrius sur Evo Bleach : j’ai envie de donner du RP aux autres joueurs, d’alimenter des scènes vivantes et de partir sur quelque chose de différent, avec un personnage intelligent, dérangé avec un soupçon de folie, amateur de sang, d’opération et de torture, et profondément imprévisible.'
+        };
+
+        const tabsOrder = ['identite', 'histoire', 'combat', 'objectifs', 'experience', 'conclusion'];
+        let activeTab = 'identite';
+
+        const activeFacet = {
+            identite: 'profil',
+            histoire: 'origines',
+            combat: 'approche',
+            objectifs: 'court',
+            experience: 'rp'
+        };
+
+        // --- OUTILS D'ÉCHAPPEMENT & MISE EN FORME ---
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatBlocks(rawText) {
+            const lines = String(rawText || '').split('\n');
+            let html = '';
+            let listItems = [];
+
+            const flushList = () => {
+                if (listItems.length > 0) {
+                    html += `<ul class="space-y-3 my-2">${listItems.join('')}</ul>`;
+                    listItems = [];
+                }
+            };
+
+            for (const line of lines) {
+                const trimmed = line.trim();
+                if (!trimmed) {
+                    flushList();
+                    continue;
+                }
+                if (trimmed.startsWith('•')) {
+                    const content = trimmed.slice(1).trim();
+                    const colonIdx = content.indexOf(':');
+                    if (colonIdx > 0 && colonIdx < 52) {
+                        const label = escapeHtml(content.slice(0, colonIdx + 1));
+                        const rest = escapeHtml(content.slice(colonIdx + 1));
+                        listItems.push(
+                            `<li class="flex items-start gap-3 rounded-xl bg-white/[0.025] border border-white/[0.07] px-3.5 py-2.5 text-sm text-[#e6ddd7] leading-relaxed">
+                                <span class="text-red-400 font-bold mt-0.5 select-none">▸</span>
+                                <span><strong class="text-white font-semibold">${label}</strong>${rest}</span>
+                            </li>`
+                        );
+                    } else {
+                        listItems.push(
+                            `<li class="flex items-start gap-3 rounded-xl bg-white/[0.025] border border-white/[0.07] px-3.5 py-2.5 text-sm text-[#e6ddd7] leading-relaxed">
+                                <span class="text-red-400 font-bold mt-0.5 select-none">▸</span>
+                                <span>${escapeHtml(content)}</span>
+                            </li>`
+                        );
+                    }
+                } else {
+                    flushList();
+                    html += `<p class="text-sm sm:text-[15px] text-[#e6ddd7] leading-[1.75]">${escapeHtml(trimmed)}</p>`;
+                }
+            }
+            flushList();
+            return html;
+        }
+
+        // --- SYNCHRONISATION ÉDITEUR ---
+        function syncEditorInputs() {
+            // Mode lecture seule : aucun éditeur à synchroniser
+        }
+
+        // --- RENDU DE LA PAGE ACTIVE ---
+        function renderCurrentPage() {
+            const container = document.getElementById('pageContainer');
+            document.getElementById('headerCharName').textContent = state.charName || 'Demetrius';
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.tab === activeTab);
+            });
+
+            const idx = tabsOrder.indexOf(activeTab);
+            document.getElementById('pageIndicator').textContent = `Page ${idx + 1} sur ${tabsOrder.length}`;
+            document.getElementById('prevTabBtn').disabled = idx === 0;
+            document.getElementById('nextTabBtn').disabled = idx === tabsOrder.length - 1;
+
+            const progressBar = document.getElementById('topProgressBar');
+            if (progressBar) {
+                progressBar.style.width = `${((idx + 1) / tabsOrder.length) * 100}%`;
+            }
+
+            const dotsContainer = document.getElementById('pageDots');
+            if (dotsContainer) {
+                dotsContainer.innerHTML = tabsOrder.map((t, i) => `
+                    <button type="button" data-dot-tab="${t}" aria-label="Page ${i + 1}" class="h-2 rounded-full transition-all cursor-pointer ${i === idx ? 'w-6 bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]' : 'w-2 bg-white/20 hover:bg-white/40'}"></button>
+                `).join('');
+                dotsContainer.querySelectorAll('[data-dot-tab]').forEach(dot => {
+                    dot.addEventListener('click', () => {
+                        activeTab = dot.dataset.dotTab;
+                        renderCurrentPage();
+                    });
+                });
+            }
+
+            container.classList.remove('page-enter');
+            void container.offsetWidth;
+            container.classList.add('page-enter');
+
+            const charName = escapeHtml(state.charName || 'Demetrius');
+            const resurrection = escapeHtml(state.zanpakuto || 'En cours d’éveil');
+
+            // =================================================================
+            // PAGE 01 : IDENTITÉ & PERSONNALITÉ (Répartition en grille asymétrique 7/5)
+            // =================================================================
+            if (activeTab === 'identite') {
+                const facet = activeFacet.identite;
+                const isProfil = facet === 'profil';
+
+                container.innerHTML = `
+                    <article class="editorial-card rounded-2xl p-5 sm:p-8 space-y-6">
+                        <!-- En-tête de chapitre -->
+                        <div class="border-b border-white/10 pb-4 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <div class="text-[11px] uppercase tracking-[0.24em] text-red-400 font-bold">Chapitre 01 • Dossier Individuel</div>
+                                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#f6f2ee] mt-0.5">Identité & Personnalité</h2>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 bg-black/30 p-1 rounded-xl border border-white/10">
+                                <button type="button" data-facet="identite" data-value="profil" class="mode-pill ${isProfil ? 'is-active' : ''} px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#cfc5bf] border border-transparent transition cursor-pointer">Identité & Allure</button>
+                                <button type="button" data-facet="identite" data-value="mental" class="mode-pill ${!isProfil ? 'is-active' : ''} px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#cfc5bf] border border-transparent transition cursor-pointer">Psychologie & Folie</button>
+                            </div>
+                        </div>
+
+                        <!-- Citation signature -->
+                        <blockquote class="relative rounded-2xl bg-gradient-to-r from-red-950/35 via-red-950/15 to-transparent border border-red-500/25 pl-5 pr-5 py-3.5 text-sm sm:text-base italic text-[#f4ece7] flex items-center gap-3">
+                            <span class="font-display text-2xl text-red-400/80 not-italic leading-none">“</span>
+                            <span>${escapeHtml(state.quote.replace(/^«\s*|\s*»$/g, ''))}</span>
+                        </blockquote>
+
+                        ${isProfil ? `
+                            <!-- Bandeau des 3 repères identitaires -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                                <div class="stat-tile rounded-xl p-4">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-[#8e847f] font-semibold">Nom Complet</div>
+                                    <div class="font-display text-base font-bold text-white mt-1">${charName}</div>
+                                    <div class="text-[11px] text-red-300/80 mt-1">Combattant & Praticien de terrain</div>
+                                </div>
+                                <div class="stat-tile rounded-xl p-4">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-[#8e847f] font-semibold">Maison & Rang</div>
+                                    <div class="font-display text-base font-bold text-red-400 mt-1">Clan de la Destruction</div>
+                                    <div class="text-[11px] text-[#8e847f] mt-1">Membre actif • Ligne offensive</div>
+                                </div>
+                                <div class="stat-tile rounded-xl p-4">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-[#8e847f] font-semibold">Résurrection</div>
+                                    <div class="font-display text-base font-bold text-amber-300 mt-1">${resurrection}</div>
+                                    <div class="text-[11px] text-[#8e847f] mt-1">Potentiel brut & erratique</div>
+                                </div>
+                            </div>
+
+                            <!-- Grille équilibrée 12 colonnes : Corps de description (7 col) + Repères visuels (5 col) -->
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                                <div class="lg:col-span-7 rounded-2xl bg-white/[0.025] border border-white/10 p-5 sm:p-6 space-y-3.5 flex flex-col justify-between">
+                                    <div class="space-y-3.5">
+                                        <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                                            <div class="flex items-center gap-2">
+                                                <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+                                                <h3 class="font-display text-sm font-bold uppercase tracking-wider text-amber-300">Physique & Allure</h3>
+                                            </div>
+                                            <span class="text-[10px] uppercase tracking-widest text-[#8e847f]">Observation</span>
+                                        </div>
+                                        ${formatBlocks(state.appearance)}
+                                    </div>
+                                </div>
+
+                                <div class="lg:col-span-5 flex flex-col gap-3.5 justify-between">
+                                    <div class="stat-tile rounded-2xl p-5 flex-1">
+                                        <div class="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold">Signes Distinctifs</div>
+                                        <div class="text-sm font-semibold text-white mt-1">Regard Chirurgical & Sourire Mince</div>
+                                        <p class="text-xs sm:text-[13px] text-[#cfc5bf] mt-2 leading-relaxed">Un sourire calme qui ne quitte presque jamais son visage en pleine crise, associé à des yeux qui détaillent chaque artère et chaque articulation.</p>
+                                    </div>
+                                    <div class="stat-tile rounded-2xl p-5 flex-1">
+                                        <div class="text-[10px] uppercase tracking-[0.2em] text-red-400 font-bold">Attitude en Société</div>
+                                        <div class="text-sm font-semibold text-white mt-1">Sobre, Étrangement Dérangeant & Discipliné</div>
+                                        <p class="text-xs sm:text-[13px] text-[#cfc5bf] mt-2 leading-relaxed">Respectueux de la hiérarchie du clan, il dégage pourtant une présence étrangement dérangeante, presque malsaine — immédiatement reconnaissable à son calme glacé, son regard scrutateur et l’odeur d’antiseptique et de sang séché qui l’accompagne.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        ` : `
+                            <!-- Bandeau des 3 piliers psychologiques -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                                <div class="stat-tile rounded-xl p-4">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-[#8e847f] font-semibold">Tempérament</div>
+                                    <div class="font-display text-sm font-bold text-red-400 mt-1">Dérangé • Soupçon de Folie</div>
+                                    <div class="text-[11px] text-[#8e847f] mt-1">Sang-froid troublant sous pression</div>
+                                </div>
+                                <div class="stat-tile rounded-xl p-4">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-[#8e847f] font-semibold">Intellect</div>
+                                    <div class="font-display text-sm font-bold text-amber-300 mt-1">Calculateur & Chirurgical</div>
+                                    <div class="text-[11px] text-[#8e847f] mt-1">Lecture rapide des failles</div>
+                                </div>
+                                <div class="stat-tile rounded-xl p-4">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-[#8e847f] font-semibold">Penchants</div>
+                                    <div class="font-display text-sm font-bold text-white mt-1">Sang, Opération & Torture</div>
+                                    <div class="text-[11px] text-[#8e847f] mt-1">Curiosité anatomique assumée</div>
+                                </div>
+                            </div>
+
+                            <!-- Grille équilibrée 12 colonnes : Psychologie (7 col) + Forces & Failles (5 col) -->
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                                <div class="lg:col-span-7 rounded-2xl bg-white/[0.025] border border-white/10 p-5 sm:p-6 space-y-3.5">
+                                    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
+                                            <h3 class="font-display text-sm font-bold uppercase tracking-wider text-red-400">Psychologie & Traits de Caractère</h3>
+                                        </div>
+                                        <span class="text-[10px] uppercase tracking-widest text-[#8e847f]">Profil Mental</span>
+                                    </div>
+                                    ${formatBlocks(state.personality)}
+                                </div>
+
+                                <div class="lg:col-span-5 flex flex-col gap-3.5 justify-between">
+                                    <div class="stat-tile rounded-2xl p-5 flex-1">
+                                        <div class="text-[10px] uppercase tracking-[0.2em] text-emerald-400 font-bold">Forces Psychologiques</div>
+                                        <div class="text-sm font-semibold text-white mt-1">Lucidité Froide & Sang-Froid</div>
+                                        <p class="text-xs sm:text-[13px] text-[#cfc5bf] mt-2 leading-relaxed">Insensible à la panique, capable d’analyser une situation critique ou de mener un interrogatoire de longue haleine sans perdre le fil.</p>
+                                    </div>
+                                    <div class="stat-tile rounded-2xl p-5 flex-1">
+                                        <div class="text-[10px] uppercase tracking-[0.2em] text-red-400 font-bold">Failles & Limites</div>
+                                        <div class="text-sm font-semibold text-white mt-1">Fascination pour le Sang Versé</div>
+                                        <p class="text-xs sm:text-[13px] text-[#cfc5bf] mt-2 leading-relaxed">Son goût prononcé pour la dissection et la douleur peut le pousser à prolonger une incision ou à devenir imprévisible dès l’odeur du sang.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `}
+                    </article>
+                `;
+                bindFacetButtons();
+                return;
+            }
+
+            // =================================================================
+            // PAGE 02 : HISTOIRE RP (Mise en page narrative + chronologie latérale)
+            // =================================================================
+            if (activeTab === 'histoire') {
+                const facet = activeFacet.histoire;
+                const isOrigines = facet === 'origines';
+                const paragraphs = String(state.history || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+                const originesText = paragraphs.slice(0, Math.max(1, paragraphs.length - 1)).join('\n\n') || state.history;
+                const clanText = paragraphs.length > 1 ? paragraphs[paragraphs.length - 1] : state.history;
+
+                container.innerHTML = `
+                    <article class="editorial-card rounded-2xl p-5 sm:p-8 space-y-6">
+                        <div class="border-b border-white/10 pb-4 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <div class="text-[11px] uppercase tracking-[0.24em] text-amber-400 font-bold">Chapitre 02 • Chronique</div>
+                                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#f6f2ee] mt-0.5">Histoire RP</h2>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 bg-black/30 p-1 rounded-xl border border-white/10">
+                                <button type="button" data-facet="histoire" data-value="origines" class="mode-pill ${isOrigines ? 'is-active' : ''} px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#cfc5bf] border border-transparent transition cursor-pointer">Rencontre & Parcours</button>
+                                <button type="button" data-facet="histoire" data-value="clan" class="mode-pill ${!isOrigines ? 'is-active' : ''} px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#cfc5bf] border border-transparent transition cursor-pointer">Meute & Clan</button>
+                            </div>
+                        </div>
+
+                        ${isOrigines ? `
+                            <div class="rounded-2xl bg-gradient-to-r from-amber-950/35 via-amber-950/15 to-transparent border border-amber-500/30 p-4 sm:p-5">
+                                <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Étape I — Les Dunes, Thiago & La Rencontre</div>
+                                <p class="text-sm text-[#e6ddd7] leading-relaxed">Un récit à la première personne dans le sable du Hueco Mundo, entre la chasse pour la satisfaction du sang, la rencontre avec Thiago et l’arrivée d’un mystérieux rescapé au ventre perforé.</p>
+                            </div>
+
+                            <!-- Grille 12 colonnes : Récit principal (7 col) + Visuel & Jalons (5 col) -->
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                                <div class="lg:col-span-7 rounded-2xl bg-white/[0.025] border border-white/10 p-5 sm:p-6 space-y-4 flex flex-col justify-center">
+                                    ${formatBlocks(originesText)}
+                                </div>
+
+                                <div class="lg:col-span-5 flex flex-col gap-3.5 justify-between">
+                                    <div class="relative overflow-hidden rounded-2xl border border-red-500/35 bg-[#090406] shadow-[0_12px_32px_rgba(0,0,0,0.65)]">
+                                        <canvas id="riftCanvasHistoire" class="w-full h-36 sm:h-40 block"></canvas>
+                                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-3.5 py-2.5 flex items-center justify-between gap-2">
+                                            <span class="text-[10px] font-display tracking-wider uppercase text-red-200">Brèche & Pression Spirituelle</span>
+                                            <label class="px-2.5 py-1 rounded-lg bg-black/80 hover:bg-red-950/80 text-[10px] font-medium text-red-200 border border-red-400/35 cursor-pointer transition">
+                                                GIF personnalisé
+                                                <input type="file" accept="image/gif,image/*" class="hidden" onchange="handleLocalGifUpload(event)">
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="stat-tile rounded-xl p-4">
+                                        <div class="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold">I • La Chasse & Thiago</div>
+                                        <p class="text-xs text-[#cfc5bf] mt-1 leading-relaxed">Je chassais pour la satisfaction du sang dans les dunes, avec Thiago à mes côtés — lui qui ne se rappelait de rien.</p>
+                                    </div>
+                                    <div class="stat-tile rounded-xl p-4">
+                                        <div class="text-[10px] uppercase tracking-[0.2em] text-red-400 font-bold">II • La Meute de Grimmjow</div>
+                                        <p class="text-xs text-[#cfc5bf] mt-1 leading-relaxed">Un trio né d’un « Surveillez-moi » et d’un « Ferme-la », puis accepté comme Aspirants Arrancars.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="rounded-2xl bg-gradient-to-r from-red-950/35 via-red-950/15 to-transparent border border-red-500/30 p-4 sm:p-5">
+                                <div class="text-xs font-bold uppercase tracking-wider text-red-300 mb-1">Étape II — De la Meute au Clan de la Destruction</div>
+                                <p class="text-sm text-[#e6ddd7] leading-relaxed">Comment Demetrius met sa lucidité chirurgicale, sa dangerosité et sa soif de dissection au service du Clan de la Destruction et de son avenir vers l’Ordre Médical.</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                                <div class="lg:col-span-7 rounded-2xl bg-white/[0.025] border border-white/10 p-5 sm:p-6 space-y-4 flex flex-col justify-between">
+                                    <div class="space-y-4">
+                                        ${formatBlocks(clanText)}
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                                        <div class="stat-tile rounded-xl p-3.5">
+                                            <div class="text-[10px] uppercase tracking-[0.2em] text-red-400 font-bold">Statut Actuel</div>
+                                            <div class="text-xs sm:text-sm font-semibold text-white mt-0.5">Membre du Clan de la Destruction</div>
+                                        </div>
+                                        <div class="stat-tile rounded-xl p-3.5">
+                                            <div class="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold">Vocation Directe</div>
+                                            <div class="text-xs sm:text-sm font-semibold text-white mt-0.5">Pont vers l’Ordre Médical</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="lg:col-span-5 rounded-2xl bg-white/[0.025] border border-white/10 p-5 sm:p-6 space-y-3.5 flex flex-col justify-between">
+                                    <div class="text-xs font-display font-bold uppercase tracking-wider text-red-300 border-b border-white/10 pb-2.5">Rôle Concret au Sein du Clan</div>
+                                    <ul class="space-y-3 text-xs sm:text-sm text-[#e6ddd7]">
+                                        <li class="rounded-xl bg-white/[0.02] border border-white/10 p-3.5">
+                                            <div class="font-semibold text-white mb-0.5">▸ Soutien & Chirurgie de Terrain</div>
+                                            <p class="text-xs text-[#cfc5bf] leading-relaxed">Stabiliser, opérer et recoudre les membres du clan après les affrontements les plus violents.</p>
+                                        </li>
+                                        <li class="rounded-xl bg-white/[0.02] border border-white/10 p-3.5">
+                                            <div class="font-semibold text-white mb-0.5">▸ Interrogatoire & Torture Ciblée</div>
+                                            <p class="text-xs text-[#cfc5bf] leading-relaxed">Faire parler les captifs par la douleur maîtrisée, la dissection et l’analyse psychologique.</p>
+                                        </li>
+                                        <li class="rounded-xl bg-white/[0.02] border border-white/10 p-3.5">
+                                            <div class="font-semibold text-white mb-0.5">▸ Force de Frappe Imprévisible</div>
+                                            <p class="text-xs text-[#cfc5bf] leading-relaxed">Appuyer les opérations offensives grâce à sa lecture tactique rapide et sa Résurrection.</p>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `}
+                    </article>
+                `;
+                bindFacetButtons();
+                if (isOrigines) {
+                    mountRiftVisual('riftCanvasHistoire');
+                }
+                return;
+            }
+
+            // =================================================================
+            // PAGE 03 : COMBAT & RÉSURRECTION
+            // =================================================================
+            if (activeTab === 'combat') {
+                const facet = activeFacet.combat;
+                const combatLines = String(state.combatStyle || '').split('\n').map(l => l.trim()).filter(Boolean);
+                const introLine = combatLines.find(l => !l.startsWith('•')) || '';
+                const ruptureLines = combatLines.filter(l => l.startsWith('•') && (l.includes('Rupture') || l.includes('Sang')));
+                const resLines = combatLines.filter(l => l.startsWith('•') && l.includes('Résurrection'));
+                const maitriseLines = combatLines.filter(l => l.startsWith('•') && l.includes('Maîtrise'));
+
+                let viewBody = '';
+                if (facet === 'approche') {
+                    viewBody = `
+                        <div class="rounded-2xl bg-gradient-to-r from-red-950/35 via-red-950/15 to-transparent border border-red-500/30 p-4 sm:p-5">
+                            <div class="text-xs font-bold uppercase tracking-wider text-red-300 mb-1">Approche — Rupture Tactique & Coups Imprévisibles</div>
+                            <p class="text-sm text-[#e6ddd7] leading-relaxed">Casser les repères de l’adversaire en mêlant feintes lucides, changements de tempo brusques et frappes lourdes au contact.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                            <div class="lg:col-span-7 rounded-2xl bg-white/[0.025] border border-white/10 p-5 sm:p-6 space-y-4">
+                                ${formatBlocks([introLine, ...ruptureLines].filter(Boolean).join('\n\n'))}
+                            </div>
+
+                            <div class="lg:col-span-5 flex flex-col gap-3 justify-between">
+                                <div class="stat-tile rounded-xl p-4">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-red-400 font-bold">Phase 01 • Observation</div>
+                                    <p class="text-xs text-[#cfc5bf] mt-1 leading-relaxed">Feintes courtes et déplacements en Sonído pour tester les réflexes et repérer les angles morts.</p>
+                                </div>
+                                <div class="stat-tile rounded-xl p-4">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold">Phase 02 • Incision</div>
+                                    <p class="text-xs text-[#cfc5bf] mt-1 leading-relaxed">Frappes sèches sur les tendons, poignets et flancs pour provoquer le saignement et réduire la mobilité.</p>
+                                </div>
+                                <div class="stat-tile rounded-xl p-4">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-white font-bold">Phase 03 • Rupture</div>
+                                    <p class="text-xs text-[#cfc5bf] mt-1 leading-relaxed">Accélération brutale dès la première blessure ouverte pour briser la garde et le sang-froid adverse.</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else if (facet === 'lame') {
+                    viewBody = `
+                        <div class="rounded-2xl bg-gradient-to-r from-amber-950/35 via-amber-950/15 to-transparent border border-amber-500/30 p-4 sm:p-5">
+                            <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Résurrection — Libération Destructrice</div>
+                            <p class="text-sm text-[#e6ddd7] leading-relaxed">Une libération tournée vers la rupture brute, décuplant la puissance d’impact, l’allonge et la violence des angles d’attaque de Demetrius.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                            <div class="lg:col-span-7 flex flex-col gap-4 justify-between">
+                                <div class="relative overflow-hidden rounded-2xl border border-red-500/35 bg-[#090406] shadow-[0_12px_32px_rgba(0,0,0,0.65)]">
+                                    <canvas id="riftCanvasCombat" class="w-full h-40 sm:h-44 block"></canvas>
+                                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-3.5 py-2.5 flex items-center justify-between gap-2">
+                                        <span class="text-[10px] font-display tracking-wider uppercase text-red-200">Déchaînement Spirituel</span>
+                                        <label class="px-2.5 py-1 rounded-lg bg-black/80 hover:bg-red-950/80 text-[10px] font-medium text-red-200 border border-red-400/35 cursor-pointer transition">
+                                            GIF personnalisé
+                                            <input type="file" accept="image/gif,image/*" class="hidden" onchange="handleLocalGifUpload(event)">
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="rounded-2xl bg-white/[0.025] border border-white/10 p-5 space-y-3">
+                                    ${formatBlocks(resLines.length ? resLines.join('\n\n') : state.combatStyle)}
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-5 flex flex-col gap-3.5 justify-between">
+                                <div class="stat-tile rounded-2xl p-5 flex-1">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold">Libération & Pression</div>
+                                    <div class="text-sm font-semibold text-white mt-1">Déchaînement Brut & Erratique</div>
+                                    <p class="text-xs sm:text-[13px] text-[#cfc5bf] mt-2 leading-relaxed">Déploiement immédiat d’une pression spirituelle lourde accompagnée d’extensions tranchantes et contondantes qui brisent les gardes classiques.</p>
+                                </div>
+                                <div class="stat-tile rounded-2xl p-5 flex-1">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-red-400 font-bold">Impact & Allonge</div>
+                                    <div class="text-sm font-semibold text-white mt-1">Destruction Rapprochée & Mi-Distance</div>
+                                    <p class="text-xs sm:text-[13px] text-[#cfc5bf] mt-2 leading-relaxed">Permet d’enchaîner coups dévastateurs, projections et Cero à bout portant sans aucun temps mort entre deux assauts.</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    viewBody = `
+                        <div class="rounded-2xl bg-gradient-to-r from-sky-950/35 via-sky-950/15 to-transparent border border-sky-500/30 p-4 sm:p-5">
+                            <div class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-1">Maîtrise — Dérangement Calculé & Contrôle du Reiatsu</div>
+                            <p class="text-sm text-[#e6ddd7] leading-relaxed">Conserver une lucidité froide au cœur de la montée du sang afin de ne jamais gaspiller son Reiatsu ni devenir un danger incontrôlable pour ses alliés.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                            <div class="lg:col-span-7 rounded-2xl bg-white/[0.025] border border-white/10 p-5 sm:p-6 space-y-4">
+                                ${formatBlocks(maitriseLines.length ? maitriseLines.join('\n\n') : state.combatStyle)}
+                            </div>
+
+                            <div class="lg:col-span-5 flex flex-col gap-3.5 justify-between">
+                                <div class="stat-tile rounded-2xl p-5 flex-1">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-sky-400 font-bold">Économie de Reiatsu</div>
+                                    <div class="text-sm font-semibold text-white mt-1">Frappes Ciblées & Sans Gaspillage</div>
+                                    <p class="text-xs sm:text-[13px] text-[#cfc5bf] mt-2 leading-relaxed">Aucune attaque gratuite dans le vide : chaque déplacement et chaque libération vise un résultat anatomique ou tactique concret.</p>
+                                </div>
+                                <div class="stat-tile rounded-2xl p-5 flex-1">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-emerald-400 font-bold">Précision Chirurgicale</div>
+                                    <div class="text-sm font-semibold text-white mt-1">Neutralisation & Capture Vivante</div>
+                                    <p class="text-xs sm:text-[13px] text-[#cfc5bf] mt-2 leading-relaxed">Capacité à doser la force de frappe pour immobiliser sans tuer lorsqu’un captif doit être ramené vivant sur la table d’opération.</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                container.innerHTML = `
+                    <article class="editorial-card rounded-2xl p-5 sm:p-8 space-y-6">
+                        <div class="border-b border-white/10 pb-4 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <div class="text-[11px] uppercase tracking-[0.24em] text-red-400 font-bold">Chapitre 03 • Arsenal</div>
+                                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#f6f2ee] mt-0.5">Combat & Résurrection</h2>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 bg-black/30 p-1 rounded-xl border border-white/10">
+                                <button type="button" data-facet="combat" data-value="approche" class="mode-pill ${facet === 'approche' ? 'is-active' : ''} px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#cfc5bf] border border-transparent transition cursor-pointer">Approche</button>
+                                <button type="button" data-facet="combat" data-value="lame" class="mode-pill ${facet === 'lame' ? 'is-active' : ''} px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#cfc5bf] border border-transparent transition cursor-pointer">Résurrection</button>
+                                <button type="button" data-facet="combat" data-value="maitrise" class="mode-pill ${facet === 'maitrise' ? 'is-active' : ''} px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#cfc5bf] border border-transparent transition cursor-pointer">Maîtrise</button>
+                            </div>
+                        </div>
+
+                        ${viewBody}
+                    </article>
+                `;
+                bindFacetButtons();
+                if (facet === 'lame') {
+                    mountRiftVisual('riftCanvasCombat');
+                }
+                return;
+            }
+
+            // =================================================================
+            // PAGE 04 : OBJECTIFS (Feuille de route claire + focus détaillé)
+            // =================================================================
+            if (activeTab === 'objectifs') {
+                const facet = activeFacet.objectifs;
+                const goalsMap = {
+                    court: {
+                        badge: 'Étape 01 • Court Terme',
+                        title: 'Intégrer l’Ordre Médical — Chirurgie & Interrogatoires',
+                        milestone: 'Priorité immédiate : recrutement dans l’Ordre Médical, premières opérations et interrogatoires de captifs.',
+                        text: state.goalShort,
+                        actions: [
+                            'Se présenter et passer les évaluations pratiques d’entrée auprès de l’Ordre Médical.',
+                            'Assurer les soins d’urgence et opérations chirurgicales sur les membres blessés au combat.',
+                            'Prendre en charge les interrogatoires et séances de torture ciblées sur les prisonniers capturés.'
+                        ]
+                    },
+                    moyen: {
+                        badge: 'Étape 02 • Moyen Terme',
+                        title: 'Maître Praticien, Torture & Maîtrise de la Résurrection',
+                        milestone: 'Consolidation : expertise anatomique inter-races, interrogatoires avancés et pleine maîtrise de sa Résurrection.',
+                        text: state.goalMid,
+                        actions: [
+                            'Constituer une maîtrise anatomique complète sur les Shinigami et les Arrancar.',
+                            'Former et encadrer les recrues plus jeunes de l’Ordre Médical aux techniques d’extraction et de chirurgie.',
+                            'Affiner la maîtrise de sa Résurrection pour capturer des cibles de haute valeur sans les achever.'
+                        ]
+                    },
+                    long: {
+                        badge: 'Étape 03 • Long Terme',
+                        title: 'Devenir l’Espada de l’Ordre Médical',
+                        milestone: 'Consécration : accession au rang d’Espada de l’Ordre Médical et direction des opérations majeures.',
+                        text: state.goalLong,
+                        actions: [
+                            'Accéder au titre d’Espada de l’Ordre Médical par les résultats, la loyauté et la puissance démontrée.',
+                            'Diriger les opérations médicales, expérimentations et interrogatoires stratégiques du Hueco Mundo.',
+                            'Incarner le lien direct entre la puissance du Clan de la Destruction et l’autorité de l’Ordre Médical.'
+                        ]
+                    }
+                };
+                const selectedGoal = goalsMap[facet];
+
+                container.innerHTML = `
+                    <article class="editorial-card rounded-2xl p-5 sm:p-8 space-y-6">
+                        <div class="border-b border-white/10 pb-4 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <div class="text-[11px] uppercase tracking-[0.24em] text-amber-400 font-bold">Chapitre 04 • Ambitions</div>
+                                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#f6f2ee] mt-0.5">Objectifs RP</h2>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 bg-black/30 p-1 rounded-xl border border-white/10">
+                                <button type="button" data-facet="objectifs" data-value="court" class="mode-pill ${facet === 'court' ? 'is-active' : ''} px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#cfc5bf] border border-transparent transition cursor-pointer">Court terme</button>
+                                <button type="button" data-facet="objectifs" data-value="moyen" class="mode-pill ${facet === 'moyen' ? 'is-active' : ''} px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#cfc5bf] border border-transparent transition cursor-pointer">Moyen terme</button>
+                                <button type="button" data-facet="objectifs" data-value="long" class="mode-pill ${facet === 'long' ? 'is-active' : ''} px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#cfc5bf] border border-transparent transition cursor-pointer">Long terme</button>
+                            </div>
+                        </div>
+
+                        <!-- Frise de progression des 3 paliers -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button type="button" data-facet="objectifs" data-value="court" class="text-left rounded-xl p-3.5 border transition cursor-pointer ${facet === 'court' ? 'bg-amber-950/30 border-amber-400/55' : 'bg-white/[0.02] border-white/10 hover:border-white/25'}">
+                                <div class="text-[10px] font-bold uppercase tracking-widest ${facet === 'court' ? 'text-amber-300' : 'text-[#8e847f]'}">Palier I • Entrée</div>
+                                <div class="font-display text-xs sm:text-sm font-bold text-white mt-1">Intégrer l’Ordre Médical</div>
+                            </button>
+                            <button type="button" data-facet="objectifs" data-value="moyen" class="text-left rounded-xl p-3.5 border transition cursor-pointer ${facet === 'moyen' ? 'bg-amber-950/30 border-amber-400/55' : 'bg-white/[0.02] border-white/10 hover:border-white/25'}">
+                                <div class="text-[10px] font-bold uppercase tracking-widest ${facet === 'moyen' ? 'text-amber-300' : 'text-[#8e847f]'}">Palier II • Ascension</div>
+                                <div class="font-display text-xs sm:text-sm font-bold text-white mt-1">Praticien & Résurrection</div>
+                            </button>
+                            <button type="button" data-facet="objectifs" data-value="long" class="text-left rounded-xl p-3.5 border transition cursor-pointer ${facet === 'long' ? 'bg-red-950/35 border-red-400/60' : 'bg-white/[0.02] border-white/10 hover:border-white/25'}">
+                                <div class="text-[10px] font-bold uppercase tracking-widest ${facet === 'long' ? 'text-red-300' : 'text-[#8e847f]'}">Palier III • Sommet</div>
+                                <div class="font-display text-xs sm:text-sm font-bold text-white mt-1">Espada de l’Ordre Médical</div>
+                            </button>
+                        </div>
+
+                        <!-- Grille 12 colonnes : Vision détaillée (7 col) + Axes concrets (5 col) -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                            <div class="lg:col-span-7 rounded-2xl bg-gradient-to-br from-amber-950/30 via-amber-950/10 to-transparent border border-amber-500/30 p-5 sm:p-6 space-y-4 flex flex-col justify-between">
+                                <div class="space-y-3">
+                                    <div class="text-[11px] font-bold uppercase tracking-widest text-amber-300">${escapeHtml(selectedGoal.badge)}</div>
+                                    <h3 class="font-display text-lg sm:text-xl font-extrabold text-white leading-snug">${escapeHtml(selectedGoal.title)}</h3>
+                                    <p class="text-sm sm:text-[15px] text-[#e6ddd7] leading-[1.75]">${escapeHtml(selectedGoal.text)}</p>
+                                </div>
+                                <div class="pt-3 border-t border-white/10 text-xs text-amber-200/90 font-medium">
+                                    ${escapeHtml(selectedGoal.milestone)}
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-5 rounded-2xl bg-white/[0.025] border border-white/10 p-5 sm:p-6 space-y-3.5 flex flex-col justify-between">
+                                <div class="text-xs font-display font-bold uppercase tracking-wider text-amber-300 border-b border-white/10 pb-2.5">Axes Concrets sur le Serveur</div>
+                                <ul class="space-y-3">
+                                    ${selectedGoal.actions.map((act, index) => `
+                                        <li class="flex items-start gap-3 rounded-xl bg-white/[0.02] border border-white/10 p-3.5 text-xs sm:text-sm text-[#e6ddd7] leading-relaxed">
+                                            <span class="font-display text-xs font-bold text-amber-300 mt-0.5">0${index + 1}</span>
+                                            <span>${escapeHtml(act)}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                `;
+                bindFacetButtons();
+                return;
+            }
+
+            // =================================================================
+            // PAGE 05 : EXPÉRIENCE RP & HRP
+            // =================================================================
+            if (activeTab === 'experience') {
+                const facet = activeFacet.experience;
+                const isRpTab = facet === 'rp';
+
+                container.innerHTML = `
+                    <article class="editorial-card rounded-2xl p-5 sm:p-8 space-y-6">
+                        <div class="border-b border-white/10 pb-4 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <div class="text-[11px] uppercase tracking-[0.24em] text-red-400 font-bold">Chapitre 05 • Profil Joueur</div>
+                                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#f6f2ee] mt-0.5">Expérience RP & HRP</h2>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 bg-black/30 p-1 rounded-xl border border-white/10">
+                                <button type="button" data-facet="experience" data-value="rp" class="mode-pill ${isRpTab ? 'is-active' : ''} px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#cfc5bf] border border-transparent transition cursor-pointer">Expérience RP</button>
+                                <button type="button" data-facet="experience" data-value="motivations" class="mode-pill ${!isRpTab ? 'is-active' : ''} px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#cfc5bf] border border-transparent transition cursor-pointer">Motivations & HRP</button>
+                            </div>
+                        </div>
+
+                        ${isRpTab ? `
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                                <div class="stat-tile rounded-xl p-4">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-[#8e847f] font-semibold">Garry’s Mod</div>
+                                    <div class="font-display text-base font-bold text-amber-300 mt-1">5 000 Heures</div>
+                                    <div class="text-[11px] text-[#8e847f] mt-1">Serious RP & Univers Manga</div>
+                                </div>
+                                <div class="stat-tile rounded-xl p-4">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-[#8e847f] font-semibold">FiveM</div>
+                                    <div class="font-display text-base font-bold text-red-400 mt-1">4 000 Heures</div>
+                                    <div class="text-[11px] text-[#8e847f] mt-1">Longue durée & Factions</div>
+                                </div>
+                                <div class="stat-tile rounded-xl p-4">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-[#8e847f] font-semibold">Rôles Occupés</div>
+                                    <div class="font-display text-base font-bold text-white mt-1">Joueur & Staff</div>
+                                    <div class="text-[11px] text-[#8e847f] mt-1">Encadrement & Cohérence</div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                                <div class="lg:col-span-7 rounded-2xl bg-white/[0.025] border border-white/10 p-5 sm:p-6 space-y-3.5">
+                                    <div class="flex items-center gap-2 border-b border-white/10 pb-2.5">
+                                        <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+                                        <h3 class="font-display text-sm font-bold uppercase tracking-wider text-amber-300">Parcours & Expérience RP</h3>
+                                    </div>
+                                    ${formatBlocks(state.experience)}
+                                </div>
+
+                                <div class="lg:col-span-5 flex flex-col gap-3.5 justify-between">
+                                    <div class="stat-tile rounded-2xl p-5 flex-1">
+                                        <div class="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold">Savoir-Faire Staff & Gestion</div>
+                                        <div class="text-sm font-semibold text-white mt-1">Conduite Exemplaire en Scène</div>
+                                        <p class="text-xs sm:text-[13px] text-[#cfc5bf] mt-2 leading-relaxed">Habitué à encadrer des joueurs et à fluidifier les trames narratives sans jamais nuire au rythme du serveur.</p>
+                                    </div>
+                                    <div class="stat-tile rounded-2xl p-5 flex-1">
+                                        <div class="text-[10px] uppercase tracking-[0.2em] text-red-400 font-bold">Maîtrise de l’Univers</div>
+                                        <div class="text-sm font-semibold text-white mt-1">Expérience sur Evo Bleach</div>
+                                        <p class="text-xs sm:text-[13px] text-[#cfc5bf] mt-2 leading-relaxed">Connaissance solide des codes du Hueco Mundo, de la hiérarchie des clans et de l’équilibre des affrontements.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div class="stat-tile rounded-xl p-4">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-[#8e847f] font-semibold">Joueur / Discord</div>
+                                    <div class="font-display text-base font-bold text-white mt-1">${escapeHtml(state.hrpPseudo)}</div>
+                                    <div class="text-[11px] text-red-300/80 mt-1">Serveur Evo Bleach</div>
+                                </div>
+                                <div class="stat-tile rounded-xl p-4">
+                                    <div class="text-[10px] uppercase tracking-[0.2em] text-[#8e847f] font-semibold">Disponibilités</div>
+                                    <div class="text-sm font-semibold text-emerald-300 mt-1">${escapeHtml(state.hrpDispo)}</div>
+                                    <div class="text-[11px] text-[#8e847f] mt-1">Présence régulière en semaine et week-end</div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                                <div class="lg:col-span-7 rounded-2xl bg-white/[0.025] border border-white/10 p-5 sm:p-6 space-y-3.5">
+                                    <div class="flex items-center gap-2 border-b border-white/10 pb-2.5">
+                                        <span class="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
+                                        <h3 class="font-display text-sm font-bold uppercase tracking-wider text-red-400">Motivations sur Evo Bleach</h3>
+                                    </div>
+                                    ${formatBlocks(state.motivations)}
+                                </div>
+
+                                <div class="lg:col-span-5 flex flex-col gap-3.5 justify-between">
+                                    <div class="stat-tile rounded-2xl p-5 flex-1">
+                                        <div class="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold">Apport en Scène</div>
+                                        <div class="text-sm font-semibold text-white mt-1">Chirurgie, Soins & Interrogatoires</div>
+                                        <p class="text-xs sm:text-[13px] text-[#cfc5bf] mt-2 leading-relaxed">Créer des interactions médicales, chirurgicales et d’interrogatoire mémorables avec l’ensemble des factions du serveur.</p>
+                                    </div>
+                                    <div class="stat-tile rounded-2xl p-5 flex-1">
+                                        <div class="text-[10px] uppercase tracking-[0.2em] text-red-400 font-bold">Engagement Fair-Play</div>
+                                        <div class="text-sm font-semibold text-white mt-1">Respect des Règles & du Jeu</div>
+                                        <p class="text-xs sm:text-[13px] text-[#cfc5bf] mt-2 leading-relaxed">Respect strict du cadre RP d’Evo Bleach, du fair-play en combat et de l’équilibre des scènes de torture.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `}
+                    </article>
+                `;
+                bindFacetButtons();
+                return;
+            }
+
+            // =================================================================
+            // PAGE 06 : CONCLUSION & REMERCIEMENTS
+            // =================================================================
+            container.innerHTML = `
+                <article class="editorial-card rounded-2xl p-6 sm:p-10 space-y-8 text-center">
+                    <div class="border-b border-white/10 pb-5">
+                        <div class="text-[11px] uppercase tracking-[0.28em] text-amber-400 font-bold">Chapitre 06 • Mot de la fin</div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#f6f2ee] mt-1">Conclusion & Remerciements</h2>
+                    </div>
+
+                    <div class="max-w-2xl mx-auto space-y-5">
+                        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-red-950 via-[#1d0b0f] to-stone-950 border border-red-500/45 text-red-400 shadow-[0_0_28px_rgba(220,38,38,0.28)] mx-auto">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+                                <path d="M7 4L5 20M12 3L11 21M17 4L19 20"/>
+                            </svg>
+                        </div>
+
+                        <p class="text-base sm:text-lg text-[#f4ece7] font-medium leading-relaxed">
+                            Merci pour le temps et l’intérêt accordés à la lecture de ma candidature.
+                        </p>
+
+                        <p class="text-sm sm:text-[15px] text-[#cfc5bf] leading-[1.8]">
+                            Si vous avez la moindre question, un doute ou besoin d’une précision concernant <strong class="text-white">${charName}</strong>, son histoire, ses objectifs ou mon expérience RP, n’hésitez surtout pas à me contacter. Je reste entièrement disponible pour en discuter avec vous.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto pt-2">
+                        <div class="stat-tile rounded-xl p-4 text-center">
+                            <div class="text-[10px] uppercase tracking-[0.2em] text-[#8e847f] font-semibold">Contact Discord</div>
+                            <div class="font-display text-base font-bold text-white mt-1">${escapeHtml(state.hrpPseudo)}</div>
+                        </div>
+                        <div class="stat-tile rounded-xl p-4 text-center">
+                            <div class="text-[10px] uppercase tracking-[0.2em] text-[#8e847f] font-semibold">Disponibilités</div>
+                            <div class="text-sm font-semibold text-emerald-300 mt-1.5">${escapeHtml(state.hrpDispo)}</div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/10 text-xs text-[#8e847f]">
+                        Candidature RP — <span class="text-red-300 font-semibold">Clan de la Destruction</span> • ${charName}
+                    </div>
+                </article>
+            `;
+        }
+
+        function bindFacetButtons() {
+            document.querySelectorAll('[data-facet]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabKey = btn.dataset.facet;
+                    const val = btn.dataset.value;
+                    activeFacet[tabKey] = val;
+                    renderCurrentPage();
+                });
+            });
+        }
+
+        // --- VISUEL ANIMÉ D'OUVERTURE DE BRÈCHE (OU GIF LOCAL IMPORTÉ) ---
+        let customGifDataUrl = null;
+        let activeRiftAnimId = null;
+
+        window.handleLocalGifUpload = function (event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                customGifDataUrl = e.target.result;
+                renderCurrentPage();
+                showToast('GIF importé avec succès dans la candidature.');
+            };
+            reader.readAsDataURL(file);
+        };
+
+        function mountRiftVisual(canvasId) {
+            if (activeRiftAnimId) {
+                cancelAnimationFrame(activeRiftAnimId);
+                activeRiftAnimId = null;
+            }
+
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+
+            if (customGifDataUrl) {
+                const wrapper = canvas.parentElement;
+                canvas.remove();
+                const img = document.createElement('img');
+                img.src = customGifDataUrl;
+                img.alt = 'Animation Demetrius';
+                img.className = 'w-full max-h-56 object-cover block';
+                wrapper.insertBefore(img, wrapper.firstChild);
+                return;
+            }
+
+            const ctx = canvas.getContext('2d');
+            const bars = 28;
+            const offsets = Array.from({ length: bars }, (_, i) => ({
+                phase: i * 0.42,
+                speed: 1.4 + (i % 5) * 0.25,
+                gapBase: Math.sin((i / bars) * Math.PI) * 52
+            }));
+
+            function resize() {
+                const rect = canvas.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+                canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resize();
+
+            const startTime = performance.now();
+            function renderRift(now) {
+                const rect = canvas.getBoundingClientRect();
+                const w = rect.width;
+                const h = rect.height;
+                if (!w || !h) return;
+
+                const t = (now - startTime) * 0.001;
+                ctx.fillStyle = '#090406';
+                ctx.fillRect(0, 0, w, h);
+
+                const glow = ctx.createRadialGradient(w * 0.5, h * 0.5, 4, w * 0.5, h * 0.5, w * 0.48);
+                glow.addColorStop(0, 'rgba(248, 113, 113, 0.38)');
+                glow.addColorStop(0.45, 'rgba(185, 28, 28, 0.22)');
+                glow.addColorStop(1, 'rgba(9, 4, 6, 0)');
+                ctx.fillStyle = glow;
+                ctx.fillRect(0, 0, w, h);
+
+                const colW = w / bars;
+                for (let i = 0; i < bars; i++) {
+                    const o = offsets[i];
+                    const pulse = 0.72 + 0.28 * Math.sin(t * o.speed + o.phase);
+                    const gap = o.gapBase * pulse + 6;
+                    const jitter = Math.sin(t * 3.2 + i * 1.7) * 5;
+                    const midY = h * 0.5 + jitter;
+
+                    const topH = Math.max(0, midY - gap * 0.5);
+                    const botY = Math.min(h, midY + gap * 0.5);
+
+                    const gradTop = ctx.createLinearGradient(0, 0, 0, topH);
+                    gradTop.addColorStop(0, '#7f1d1d');
+                    gradTop.addColorStop(1, '#3b090c');
+                    ctx.fillStyle = gradTop;
+                    ctx.fillRect(i * colW, 0, colW + 0.8, topH);
+
+                    const gradBot = ctx.createLinearGradient(0, botY, 0, h);
+                    gradBot.addColorStop(0, '#3b090c');
+                    gradBot.addColorStop(1, '#7f1d1d');
+                    ctx.fillStyle = gradBot;
+                    ctx.fillRect(i * colW, botY, colW + 0.8, h - botY);
+
+                    ctx.fillStyle = 'rgba(254, 202, 202, 0.78)';
+                    ctx.fillRect(i * colW, topH - 2, colW + 0.8, 2);
+                    ctx.fillRect(i * colW, botY, colW + 0.8, 2);
+                }
+
+                for (let s = 0; s < 14; s++) {
+                    const sx = ((s * 97 + t * 140) % w);
+                    const sy = h * 0.5 + Math.sin(t * 4 + s) * 14;
+                    ctx.fillStyle = 'rgba(254, 226, 226, 0.72)';
+                    ctx.fillRect(sx, sy, 10, 1.5);
+                }
+
+                activeRiftAnimId = requestAnimationFrame(renderRift);
+            }
+
+            activeRiftAnimId = requestAnimationFrame(renderRift);
+        }
+
+        // --- EXPORT TEXTE COMPLET ---
+        function buildPlainTextDossier() {
+            return [
+                `=== CANDIDATURE RP — CLAN DE LA DESTRUCTION ===`,
+                `Personnage : ${state.charName}`,
+                `Résurrection : ${state.zanpakuto}`,
+                `${state.quote}`,
+                ``,
+                `[01. IDENTITÉ & PERSONNALITÉ]`,
+                `Physique & Allure :`,
+                state.appearance,
+                ``,
+                `Personnalité :`,
+                state.personality,
+                ``,
+                `[02. HISTOIRE RP]`,
+                state.history,
+                ``,
+                `[03. COMBAT & RÉSURRECTION]`,
+                state.combatStyle,
+                ``,
+                `[04. OBJECTIFS RP]`,
+                `• Court terme : ${state.goalShort}`,
+                `• Moyen terme : ${state.goalMid}`,
+                `• Long terme : ${state.goalLong}`,
+                ``,
+                `[05. EXPÉRIENCE RP & HRP]`,
+                `Joueur : ${state.hrpPseudo}`,
+                `Disponibilités : ${state.hrpDispo}`,
+                `Expérience RP : ${state.experience}`,
+                `Motivations : ${state.motivations}`,
+                ``,
+                `[06. CONCLUSION]`,
+                `Merci pour le temps et l’intérêt accordés à la lecture de ma candidature.`,
+                `Si vous avez des questions ou des doutes, n’hésitez pas à me contacter (${state.hrpPseudo}).`
+            ].join('\n');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastBanner');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        // --- ÉVÉNEMENTS DE NAVIGATION & D'ÉDITION ---
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeTab = btn.dataset.tab;
+                renderCurrentPage();
+            });
+        });
+
+        document.getElementById('prevTabBtn').addEventListener('click', () => {
+            const idx = tabsOrder.indexOf(activeTab);
+            if (idx > 0) {
+                activeTab = tabsOrder[idx - 1];
+                renderCurrentPage();
+            }
+        });
+
+        document.getElementById('nextTabBtn').addEventListener('click', () => {
+            const idx = tabsOrder.indexOf(activeTab);
+            if (idx < tabsOrder.length - 1) {
+                activeTab = tabsOrder[idx + 1];
+                renderCurrentPage();
+            }
+        });
+
+        // Initialisation au chargement
+        renderCurrentPage();
+    </script>
+</body>
+</html>
